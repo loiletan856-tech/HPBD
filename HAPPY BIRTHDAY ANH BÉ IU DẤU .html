@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+  <style>
+    body { margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background: radial-gradient(circle,#a7c7ff 10%,#89b4fa 100%); overflow:hidden; font-family: Tahoma, sans-serif; }
+    body::before{content:"";position:absolute;inset:0;background-image: radial-gradient(white 3px, transparent 3px);background-size:40px 40px;opacity:.5}
+    .container{ text-align:center;color:#fff;z-index:1;max-width:640px;padding:0 16px;animation:zoomIn 1s ease }
+    @keyframes zoomIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+    h1{font-size:48px;margin:8px 0 6px;animation:glow 2s infinite alternate}
+    @keyframes glow{from{text-shadow:0 0 10px #fff}to{text-shadow:0 0 25px #fff}}
+    .hidden{display:none}
+    button{padding:15px 30px;font-size:20px;border:none;border-radius:30px;background:#fff;color:#5a8dee;cursor:pointer;box-shadow:0 0 10px #fff;transition:.3s}
+    button:hover{transform:scale(1.1);box-shadow:0 0 20px #fff}
+    .message{margin-top:12px;font-size:20px;line-height:1.6;min-height:90px}
+    .type{border-right:2px solid #fff;white-space:pre-line;overflow:hidden;animation:caret 1s step-end infinite}
+    @keyframes caret{50%{border-color:transparent}}
+
+    .cake{
+      position:relative;
+      width:240px;
+      height:150px;
+      margin:120px auto 0; /* xích xuống nhiều hơn nữa */
+      background:linear-gradient(to bottom,#ffd6ec,#ffc2e2);
+      border-radius:18px;
+      box-shadow:0 12px 24px rgba(0,0,0,.25);
+      animation:floatCake 3s ease-in-out infinite
+    }
+    @keyframes floatCake{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .cake::before{content:"";position:absolute;top:-38px;left:10px;width:220px;height:54px;background:linear-gradient(to right,#fff,#ffeef7);border-radius:18px}
+    .cake::after{content:"";position:absolute;bottom:22px;left:0;width:100%;height:12px;background:repeating-linear-gradient(45deg,#ff9ecf,#ff9ecf 10px,#ffd6ec 10px,#ffd6ec 20px);border-radius:6px}
+    .candle{position:absolute;width:10px;height:44px;background:#fff3a3;border-radius:3px}
+    .candle:nth-child(1){left:55px;top:-74px}.candle:nth-child(2){left:110px;top:-74px}.candle:nth-child(3){left:165px;top:-74px}
+    .flame{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:16px;height:22px;background:orange;border-radius:50%;animation:flicker .18s infinite alternate;box-shadow:0 0 10px rgba(255,165,0,.8)}
+    @keyframes flicker{from{transform:translateX(-50%) scale(1);opacity:1}to{transform:translateX(-50%) scale(1.2);opacity:.75}}
+
+    .heart{position:absolute;color:pink;font-size:20px;animation:floatUp 5s linear infinite}
+    @keyframes floatUp{from{transform:translateY(100vh);opacity:1}to{transform:translateY(-10vh);opacity:0}}
+    .confetti{position:absolute;width:6px;height:10px;opacity:.9;animation:confettiFall 4s linear infinite}
+    @keyframes confettiFall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(720deg)}}
+  </style>
+</head>
+<body>
+
+  <!-- NHẠC MP3: bạn tải file mp3 và đặt tên "nhac.mp3" cùng thư mục với file HTML -->
+  <audio id="music" loop>
+    <source src="nhac.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <button onclick="startShow()">💙 Bấm vào đây 💙</button>
+
+    <div id="content" class="hidden">
+      <h1>🎉 HAPPY BIRTHDAY 🎂<br>LÂM QUẸO 💙</h1>
+      <div id="msg" class="message type"></div>
+
+      <div class="cake">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const text = `Chúc anh bé yêu dấu sinh nhật vui vẻ và hạnh phúc. 💖\nChúc anh luôn mạnh khoẻ và đạt được nhiều thành công trong con đường sắp tới hehe. ✨\nEm yêu anh nhiều lắmmmm luôn aaaaaa 😚💙`;
+
+    function typeWriter(el, txt, speed=35){let i=0;function t(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(t,speed)}}t()}
+
+    function startShow(){
+      document.getElementById('content').classList.remove('hidden');
+      document.querySelector('button').style.display='none';
+      document.getElementById('music').play();
+      typeWriter(document.getElementById('msg'), text);
+      spawnHearts(); spawnConfetti();
+    }
+
+    function spawnHearts(){setInterval(()=>{const h=document.createElement('div');h.className='heart';h.innerHTML='💖';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(Math.random()*2+3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5000)},250)}
+
+    function spawnConfetti(){setInterval(()=>{const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff9ecf','#ffd6ec','#fff','#ffe082','#b3e5fc'][Math.floor(Math.random()*5)];c.style.animationDuration=(Math.random()*2+3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)},120)}
+  </script>
+</body>
+</html>
